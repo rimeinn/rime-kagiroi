@@ -1,0 +1,26 @@
+# Rime 方案倉庫配方 (由 `rime new` 掃描目錄內 YAML 資產並分析依賴生成)
+# 探測到的輸入方案: kagiroi, kagiroi_ansikana, kagiroi_kanji, kagiroi_matrix, kagiroi_romaji, kagiroi_szromaji
+# 探測到的韻書: kagiroi, kagiroi.manual, kagiroi.mozc, kagiroi.nico, kagiroi_ansikana, kagiroi_kanji, kagiroi_kaomoji, kagiroi_matrix, kagiroi_romaji, kagiroi_symbols, kagiroi_szromaji
+# 使用方式: 在本目錄執行 `rime install --deploy`, 或發佈後供他人 `rime install <方家>/<倉庫名>`
+
+[recipe]
+id = "rime-kagiroi"
+name = "rime-kagiroi"
+# 聲明本方案依賴的其他配方 (支持名錄簡寫, 完整名片或帶參調用)
+# dependencies = ["prelude"]
+
+# 按需精確控制編譯期源碼與運行時資源的分流規則 (省略時按默認約定自動分流)
+[install]
+source = ["kagiroi*.yaml"]
+assets = ["opencc/**", "lua/kagiroi/*.lua", "kagiroi.ico"]
+exclude = ["default.yaml", "tests/**"]
+
+# 供調用方傳入的參數 (如 `rime install <配方> schema=luna_pinyin`)
+# [params]
+# schema = { required = true, description = "目標輸入方案" }
+
+# 可選後置步驟 (安裝文件之後依序執行)
+# steps = [
+#   { add = ["kagiroi", "kagiroi_ansikana", "kagiroi_kanji", "kagiroi_matrix", "kagiroi_romaji", "kagiroi_szromaji"] },
+#   { patch = { config = "default", key = "menu/page_size", value = "9" } },
+# ]
