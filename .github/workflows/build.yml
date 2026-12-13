@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install dependencies
         run: |
+            sudo apt-get update
             sudo apt-get install -y librime-bin librime-data
       - name: Build kagiroi
         run: |
@@ -20,12 +21,9 @@ jobs:
         run: echo "  build/*" >> recipe.yaml
       - name: Update recipe.toml
         run: |
-          cat >> recipe.toml <<'EOF'
-
-          [install]
-          source = ["kagiroi*.yaml"]
-          assets = ["build/**", "lua/**", "opencc/**", "kagiroi.ico"]
-          EOF
+          sed -i 's|^assets = .*|assets = ["build/**", "lua/**", "opencc/**", "kagiroi.ico"]|' recipe.toml
+          grep -qF '"build/**"' recipe.toml
+          python3 -c 'import tomllib; tomllib.load(open("recipe.toml", "rb"))'
       - name: Prepare files for deployment
         run: |
           mkdir release_dist

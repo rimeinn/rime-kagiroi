@@ -8,6 +8,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Set up mira
         run: |
+          sudo apt-get update
           sudo apt-get -y install librime1t64 librime-plugin-lua libyaml-cpp0.8
           wget https://github.com/rimeinn/mira/releases/download/latest/mira
           chmod +x mira
