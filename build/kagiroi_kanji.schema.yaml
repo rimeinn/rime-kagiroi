@@ -1,15 +1,15 @@
 __build_info:
   rime_version: 1.10.0
   timestamps:
-    default: 1791857711
+    default: 1797168951
     default.custom: 0
-    kagiroi: 1791857711
+    kagiroi: 1797168951
     kagiroi.custom: 0
     kagiroi_kanji.custom: 0
-    kagiroi_kanji.schema: 1791857711
-    key_bindings: 1791857711
+    kagiroi_kanji.schema: 1797168951
+    key_bindings: 1797168952
     key_bindings.custom: 0
-    punctuation: 1791857711
+    punctuation: 1797168952
     punctuation.custom: 0
 menu:
   page_size: 5
